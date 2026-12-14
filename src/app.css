@@ -3,6 +3,8 @@ body {
   height: 100%;
   padding: 0;
   margin: 0;
+  background: #000;
+  color: #ddd;
 }
 svelte-app {
   display: contents;

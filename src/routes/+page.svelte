@@ -16,10 +16,10 @@
       A VR experiment made by <a href="https://bfanger.nl/">Bob Fanger</a><br />
       <small>(Use arrow keys to move and click to open doors)</small>
     </p>
-    <a class="button" href={resolve("/uren-boeken")}>Start</a>
+    <a class="button" href={resolve("uren-boeken")}>Start</a>
   </div>
 </div>
-<slot />
+<slot></slot>
 
 <style>
   .background {

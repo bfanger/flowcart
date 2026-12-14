@@ -60,7 +60,7 @@
 
     scene.lights.push(new HemisphericLight("sun", new Vector3(0, 0, 0), scene));
 
-    if (vr) {
+    if (vr && window.isSecureContext && "xr" in navigator) {
       promise = scene
         .createDefaultXRExperienceAsync({
           floorMeshes: [],
@@ -68,6 +68,9 @@
         .then(({ teleportation }) => {
           context.teleportation = teleportation;
           return undefined;
+        })
+        .catch((err: unknown) => {
+          console.warn("WebXR unavailable, falling back to 3D", err);
         });
     } else {
       promise = Promise.resolve();
@@ -113,11 +116,12 @@
 
 <style>
   h1 {
+    position: fixed;
+    inset: 0;
+    margin: 0;
     font: bold 20px sans-serif;
     padding: 20px;
     text-align: center;
-    background: #333;
-    color: white;
   }
   canvas {
     display: block;
